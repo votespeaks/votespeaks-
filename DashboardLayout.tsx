@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, Link, useNavigate, useLocation } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
-import { LayoutDashboard, PlusCircle, ListChecks, CreditCard, Settings as Cog, LogOut, LifeBuoy, Vote, ShieldCheck, Building2, Bell } from 'lucide-react'
+import { LayoutDashboard, PlusCircle, ListChecks, CreditCard, Settings as Cog, LogOut, LifeBuoy, Vote, ShieldCheck, Building2, Bell, ClipboardList } from 'lucide-react'
 import Logo from '../../components/Logo'
 import { WhatsAppButton } from '../../components/Layout'
 import { useAuth } from '../../hooks/useAuth'
-const nav = [[LayoutDashboard, 'Overview', '/dashboard', true], [PlusCircle, 'Create Poll', '/dashboard/create'], [ListChecks, 'My Polls', '/dashboard/polls'], [Vote, 'My Elections', '/dashboard/elections'], [Building2, 'Organisations', '/dashboard/organisations'], [CreditCard, 'Subscription', '/dashboard/subscription'], [Cog, 'Settings', '/dashboard/settings']] as any[]
+const nav = [[LayoutDashboard, 'Overview', '/dashboard', true], [PlusCircle, 'Create Poll', '/dashboard/create'], [ListChecks, 'My Polls', '/dashboard/polls'], [Vote, 'My Elections', '/dashboard/elections'], [Building2, 'Organisations', '/dashboard/organisations'], [ClipboardList, 'My Surveys', '/dashboard/surveys'], [CreditCard, 'Subscription', '/dashboard/subscription'], [Cog, 'Settings', '/dashboard/settings']] as any[]
 export default function DashboardLayout() {
   const { profile, user, signOut } = useAuth(); const go = useNavigate(); const loc = useLocation(); const [unread, setUnread] = useState(0)
   useEffect(() => { if (user) supabase.from('notifications').select('id', { count: 'exact', head: true }).eq('user_id', user.id).is('read_at', null).then(({ count }) => setUnread(count || 0)) }, [user?.id, loc.pathname])

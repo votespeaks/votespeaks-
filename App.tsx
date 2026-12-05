@@ -17,6 +17,10 @@ import MyElections from './pages/dashboard/MyElections'
 import CreateElection from './pages/dashboard/CreateElection'
 import ElectionManage from './pages/dashboard/ElectionManage'
 import ElectionPage from './pages/ElectionPage'
+import SurveyPage from './pages/SurveyPage'
+import MySurveys from './pages/dashboard/MySurveys'
+import CreateSurvey from './pages/dashboard/CreateSurvey'
+import SurveyManage from './pages/dashboard/SurveyManage'
 import Organisations from './pages/dashboard/Organisations'
 import OrgManage from './pages/dashboard/OrgManage'
 import Notifications from './pages/dashboard/Notifications'
@@ -37,6 +41,7 @@ export default function App() {
         <Route path="explore" element={<Explore />} />
         <Route path="poll/:slug" element={<PollPage />} />
         <Route path="election/:slug" element={<ElectionPage />} />
+        <Route path="survey/:slug" element={<SurveyPage />} />
         <Route path="signin" element={<SignIn />} />
         <Route path="signup" element={<SignUp />} />
         <Route path="forgot-password" element={<ForgotPassword />} />
@@ -60,6 +65,9 @@ export default function App() {
         <Route path="organisations" element={<Organisations />} />
         <Route path="organisations/:id" element={<OrgManage />} />
         <Route path="notifications" element={<Notifications />} />
+        <Route path="surveys" element={<MySurveys />} />
+        <Route path="surveys/new" element={<CreateSurvey />} />
+        <Route path="surveys/:id" element={<SurveyManage />} />
         <Route path="subscription" element={<Subscription />} />
         <Route path="settings" element={<Settings />} />
       </Route>

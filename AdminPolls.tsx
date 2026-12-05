@@ -6,11 +6,11 @@ import { fmtDate, friendlyError } from '../../lib/utils'
 import { Spinner } from '../../components/Guards'
 import { usePageMeta } from '../../hooks/usePageMeta'
 export default function AdminPolls() {
-  usePageMeta('Admin Polls'); const [tab, setTab] = useState<'polls' | 'elections' | 'reports'>('polls'); const [q, setQ] = useState(''); const [msg, setMsg] = useState('')
-  const [polls, setPolls] = useState<any[] | null>(null); const [els, setEls] = useState<any[]>([]); const [reports, setReports] = useState<any[]>([])
+  usePageMeta('Admin Polls'); const [tab, setTab] = useState<'polls' | 'elections' | 'surveys' | 'reports'>('polls'); const [q, setQ] = useState(''); const [msg, setMsg] = useState('')
+  const [polls, setPolls] = useState<any[] | null>(null); const [els, setEls] = useState<any[]>([]); const [svs, setSvs] = useState<any[]>([]); const [reports, setReports] = useState<any[]>([])
   const load = async () => {
     const p = await supabase.from('polls').select('id,title,slug,status,visibility,created_at').order('created_at', { ascending: false }).limit(300); setPolls(p.data || [])
-    const e = await supabase.from('elections').select('id,title,slug,status,created_at').order('created_at', { ascending: false }).limit(300); setEls(e.data || [])
+    const e = await supabase.from('elections').select('id,title,slug,status,created_at').order('created_at', { ascending: false }).limit(300); setEls(e.data || []); const sv = await supabase.from('surveys').select('id,title,slug,status,created_at').order('created_at', { ascending: false }).limit(300); setSvs(sv.data || [])
     const r = await supabase.from('poll_reports').select('id,reason,status,created_at,polls(id,title,slug,status)').order('created_at', { ascending: false }).limit(200); setReports(r.data || [])
   }
   useEffect(() => { load() }, [])
@@ -19,7 +19,7 @@ export default function AdminPolls() {
   const f = (x: any[]) => x.filter((r) => (r.title || '').toLowerCase().includes(q.toLowerCase()))
   const open = reports.filter((r) => r.status === 'open').length
   return <div className="space-y-4"><h1 className="text-2xl font-bold">Polls & Elections</h1>
-    <div className="flex flex-wrap gap-1">{(['polls', 'elections', 'reports'] as const).map((t) => <button key={t} onClick={() => setTab(t)} className={`rounded-full border border-navy/15 px-4 py-1.5 text-sm font-semibold capitalize ${tab === t ? 'bg-navy text-white' : 'bg-white text-navy'}`}>{t}{t === 'reports' && open ? ` (${open})` : ''}</button>)}</div>
+    <div className="flex flex-wrap gap-1">{(['polls', 'elections', 'surveys', 'reports'] as const).map((t) => <button key={t} onClick={() => setTab(t)} className={`rounded-full border border-navy/15 px-4 py-1.5 text-sm font-semibold capitalize ${tab === t ? 'bg-navy text-white' : 'bg-white text-navy'}`}>{t}{t === 'reports' && open ? ` (${open})` : ''}</button>)}</div>
     {tab !== 'reports' && <input className="input max-w-sm" placeholder="Search by title" value={q} onChange={(e) => setQ(e.target.value)} />}
     {msg && <p className="rounded-lg bg-royal/10 p-3 text-sm">{msg}</p>}
     {tab === 'polls' && <div className="space-y-2">{f(polls).map((p) => <div key={p.id} className="card flex flex-wrap items-center justify-between gap-2 p-3 text-sm">
@@ -30,6 +30,8 @@ export default function AdminPolls() {
     {tab === 'elections' && <div className="space-y-2">{f(els).map((e) => <div key={e.id} className="card flex flex-wrap items-center justify-between gap-2 p-3 text-sm"><div><div className="font-semibold">{e.title}</div><div className="text-xs text-ink/60">{e.status} · {fmtDate(e.created_at)}</div></div>
       <div className="flex gap-1">{e.status !== 'suspended' ? <button className="btn-outline !py-1.5 text-xs" onClick={() => run('admin_set_election_status', { p_el: e.id, p_status: 'suspended' }, 'Suspend this election?')}>Suspend</button> : <button className="btn-primary !py-1.5 text-xs" onClick={() => run('admin_set_election_status', { p_el: e.id, p_status: 'active' }, 'Reactivate this election?')}>Reactivate</button>}
         {e.status === 'active' && <button className="btn-outline !py-1.5 text-xs" onClick={() => run('admin_set_election_status', { p_el: e.id, p_status: 'closed' }, 'Close this election?')}>Close</button>}</div></div>)}</div>}
+    {tab === 'surveys' && <div className="space-y-2">{f(svs).map((v) => <div key={v.id} className="card flex flex-wrap items-center justify-between gap-2 p-3 text-sm"><div><Link to={`/survey/${v.slug}`} className="font-semibold text-royal">{v.title}</Link><div className="text-xs text-ink/60">{v.status} · {fmtDate(v.created_at)}</div></div>
+      <div className="flex gap-1">{v.status !== 'suspended' ? <button className="btn-outline !py-1.5 text-xs" onClick={() => run('admin_set_survey_status', { p_survey: v.id, p_status: 'suspended' }, 'Suspend this survey?')}>Suspend</button> : <button className="btn-primary !py-1.5 text-xs" onClick={() => run('admin_set_survey_status', { p_survey: v.id, p_status: 'active' }, 'Reactivate this survey?')}>Reactivate</button>}</div></div>)}</div>}
     {tab === 'reports' && (reports.length === 0 ? <div className="card p-8 text-center text-sm">No reports.</div> : <div className="space-y-2">{reports.map((r) => <div key={r.id} className="card space-y-2 p-3 text-sm">
       <div className="flex justify-between gap-2"><Link to={`/poll/${r.polls?.slug}`} className="font-semibold text-royal">{r.polls?.title || '(deleted poll)'}</Link><span className="text-xs text-ink/55">{r.status} · {fmtDate(r.created_at)}</span></div>
       <p className="text-ink/80">“{r.reason}”</p>
