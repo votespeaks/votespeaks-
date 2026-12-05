@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Menu, X, Mail, MessageCircle, Phone } from 'lucide-react'
 import Logo from './Logo'
 import { useAuth } from '../hooks/useAuth'
-import { SITE } from '../lib/supabase'
+import { SITE, supabase } from '../lib/supabase'
 
 function Header() {
   const { user } = useAuth(); const [open, setOpen] = useState(false); const loc = useLocation()
@@ -56,9 +56,12 @@ export function WhatsAppButton() {
 }
 export default function Layout() {
   const { hash, pathname } = useLocation()
+  const [note, setNote] = useState<any>(null); const [, force] = useState(0)
+  useEffect(() => { supabase.from('platform_settings').select('key,value').eq('is_public', true).then(({ data }) => {
+    (data || []).forEach((r: any) => { if (r.key === 'contact') Object.assign(SITE, { email: r.value.email || SITE.email, whatsapp: r.value.whatsapp || SITE.whatsapp, whatsappLink: r.value.whatsapp_link || SITE.whatsappLink }); if (r.key === 'announcement') setNote(r.value) }); force((x) => x + 1) }) }, [])
   useEffect(() => {
     if (hash) setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 50)
     else window.scrollTo(0, 0)
   }, [hash, pathname])
-  return <div className="flex min-h-screen flex-col"><Header /><main className="flex-1"><Outlet /></main><Footer /><WhatsAppButton /></div>
+  return <div className="flex min-h-screen flex-col">{note?.active && note?.text && <div className="bg-gold px-4 py-2 text-center text-sm font-medium text-navy">{note.text}</div>}<Header /><main className="flex-1"><Outlet /></main><Footer /><WhatsAppButton /></div>
 }

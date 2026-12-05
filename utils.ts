@@ -17,7 +17,7 @@ const ERR: Record<string, string> = {
   login_required: 'Please sign in to vote in this poll.', email_verification_required: 'Please verify your email address before voting.',
   phone_verification_required: 'Please verify your phone number before voting.', invalid_choice_count: 'Please choose the allowed number of options.',
   invalid_option: 'That option is not valid for this poll.', voter_key_required: 'Could not identify your device. Please refresh and try again.',
-  election_not_open: 'This election is not open for voting.', not_eligible: 'You are not on the eligible voters list.', invalid_candidate: 'Invalid candidate.',
+  election_not_open: 'This election is not open for voting.', forbidden: 'You do not have permission to do that.', cannot_change_self: 'You cannot change your own role or status.', cannot_delete_active_poll: 'An active poll that already has votes cannot be deleted. Close it first.', cannot_delete_active_election: 'Close the election before deleting it.', invalid_role: 'Invalid role.', invalid_status: 'Invalid status.', not_eligible: 'You are not on the eligible voters list.', invalid_candidate: 'Invalid candidate.',
 }
 export const friendlyError = (e: any) => ERR[e?.message] || e?.message || 'Something went wrong. Please try again.'
 export async function uploadImage(file: File, uid: string, bucket: 'poll-images' | 'avatars' = 'poll-images') {
