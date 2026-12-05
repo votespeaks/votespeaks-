@@ -36,7 +36,7 @@ jobs:
         env:
           VITE_SUPABASE_URL: https://wnxhmxgurkgwvlxdihhk.supabase.co
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_wXTgP4YM8IcHVXpQvp_HMA_rrx-YhE0
-          VITE_BASE: /
+          VITE_BASE: /votespeaks-/.
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
