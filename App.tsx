@@ -13,6 +13,10 @@ import MyPolls from './pages/dashboard/MyPolls'
 import PollManage from './pages/dashboard/PollManage'
 import Subscription from './pages/dashboard/Subscription'
 import Settings from './pages/dashboard/Settings'
+import MyElections from './pages/dashboard/MyElections'
+import CreateElection from './pages/dashboard/CreateElection'
+import ElectionManage from './pages/dashboard/ElectionManage'
+import ElectionPage from './pages/ElectionPage'
 
 const NotFound = () => <div className="container-x py-24 text-center"><h1 className="text-3xl">Page not found</h1><Link to="/" className="btn-primary mt-6">Go home</Link></div>
 export default function App() {
@@ -22,6 +26,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="explore" element={<Explore />} />
         <Route path="poll/:slug" element={<PollPage />} />
+        <Route path="election/:slug" element={<ElectionPage />} />
         <Route path="signin" element={<SignIn />} />
         <Route path="signup" element={<SignUp />} />
         <Route path="forgot-password" element={<ForgotPassword />} />
@@ -39,6 +44,9 @@ export default function App() {
         <Route path="create" element={<CreatePoll />} />
         <Route path="polls" element={<MyPolls />} />
         <Route path="polls/:id" element={<PollManage />} />
+        <Route path="elections" element={<MyElections />} />
+        <Route path="elections/new" element={<CreateElection />} />
+        <Route path="elections/:id" element={<ElectionManage />} />
         <Route path="subscription" element={<Subscription />} />
         <Route path="settings" element={<Settings />} />
       </Route>

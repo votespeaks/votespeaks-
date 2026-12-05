@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
 import { Copy, Check, Facebook, Send, MessageCircle, Twitter, Download } from 'lucide-react'
-export default function ShareBox({ url, title }: { url: string; title: string }) {
+export default function ShareBox({ url, title, heading = 'Share this poll' }: { url: string; title: string; heading?: string }) {
   const [qr, setQr] = useState(''); const [copied, setCopied] = useState(false)
   useEffect(() => { QRCode.toDataURL(url, { width: 360, margin: 1, color: { dark: '#102A56' } }).then(setQr) }, [url])
   const t = encodeURIComponent(`${title} – vote on VoteSpeaks`); const u = encodeURIComponent(url)
@@ -14,7 +14,7 @@ export default function ShareBox({ url, title }: { url: string; title: string })
   const copy = async () => { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2000) }
   return (
     <div className="card p-5">
-      <h3 className="mb-3 text-base font-semibold">Share this poll</h3>
+      <h3 className="mb-3 text-base font-semibold">{heading}</h3>
       <div className="flex flex-wrap gap-2">
         {items.map((s) => <a key={s.n} href={s.h} target="_blank" rel="noreferrer" className="btn-outline !py-2">{s.i}{s.n}</a>)}
         <button onClick={copy} className="btn-outline !py-2">{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? 'Copied' : 'Copy Link'}</button>
