@@ -27,7 +27,16 @@ jobs:
           mv_to src/pages/dashboard DashboardLayout.tsx Overview.tsx CreatePoll.tsx MyPolls.tsx PollManage.tsx Subscription.tsx Settings.tsx
           mv_to public manifest.webmanifest sw.js robots.txt sitemap.xml
           mv_to public/brand logo.png logo-full.png icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png favicon.png og-image.png
-          ls -R src public
+          python3 - <<'PY'
+          import os, re, shutil
+          for f in os.listdir('.'):
+              if os.path.isfile(f) and f.endswith(('.ts', '.tsx')):
+                  m = re.match(r'//\s*@path\s+(\S+)', open(f, encoding='utf8').readline())
+                  if m:
+                      os.makedirs(os.path.dirname(m.group(1)), exist_ok=True)
+                      shutil.move(f, m.group(1))
+          PY
+          ls -R src
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -36,7 +45,7 @@ jobs:
         env:
           VITE_SUPABASE_URL: https://wnxhmxgurkgwvlxdihhk.supabase.co
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_wXTgP4YM8IcHVXpQvp_HMA_rrx-YhE0
-          VITE_BASE: /votespeaks-/.
+          VITE_BASE: /votespeaks-/
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
