@@ -1,0 +1,47 @@
+import { Routes, Route, Link } from 'react-router-dom'
+import Layout from './components/Layout'
+import { RequireAuth } from './components/Guards'
+import Home from './pages/Home'
+import Explore from './pages/Explore'
+import PollPage from './pages/PollPage'
+import { SignIn, SignUp, ForgotPassword, ResetPassword } from './pages/Auth'
+import { Contact, Pricing, Help, Privacy, Terms, About } from './pages/Static'
+import DashboardLayout from './pages/dashboard/DashboardLayout'
+import Overview from './pages/dashboard/Overview'
+import CreatePoll from './pages/dashboard/CreatePoll'
+import MyPolls from './pages/dashboard/MyPolls'
+import PollManage from './pages/dashboard/PollManage'
+import Subscription from './pages/dashboard/Subscription'
+import Settings from './pages/dashboard/Settings'
+
+const NotFound = () => <div className="container-x py-24 text-center"><h1 className="text-3xl">Page not found</h1><Link to="/" className="btn-primary mt-6">Go home</Link></div>
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="explore" element={<Explore />} />
+        <Route path="poll/:slug" element={<PollPage />} />
+        <Route path="signin" element={<SignIn />} />
+        <Route path="signup" element={<SignUp />} />
+        <Route path="forgot-password" element={<ForgotPassword />} />
+        <Route path="reset-password" element={<ResetPassword />} />
+        <Route path="pricing" element={<Pricing />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="help" element={<Help />} />
+        <Route path="about" element={<About />} />
+        <Route path="privacy" element={<Privacy />} />
+        <Route path="terms" element={<Terms />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+      <Route path="dashboard" element={<RequireAuth><DashboardLayout /></RequireAuth>}>
+        <Route index element={<Overview />} />
+        <Route path="create" element={<CreatePoll />} />
+        <Route path="polls" element={<MyPolls />} />
+        <Route path="polls/:id" element={<PollManage />} />
+        <Route path="subscription" element={<Subscription />} />
+        <Route path="settings" element={<Settings />} />
+      </Route>
+    </Routes>
+  )
+}
