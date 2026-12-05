@@ -15,6 +15,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Arrange files into folders
+        run: |
+          mkdir -p src/lib src/hooks src/components src/pages/dashboard public/brand
+          mv_to() { d="$1"; shift; for f in "$@"; do if [ -f "$f" ]; then mv "$f" "$d/"; fi; done; }
+          mv_to src main.tsx App.tsx index.css
+          mv_to src/lib supabase.ts utils.ts
+          mv_to src/hooks useAuth.tsx usePageMeta.ts
+          mv_to src/components Logo.tsx Layout.tsx ShareBox.tsx Guards.tsx PricingTable.tsx
+          mv_to src/pages Home.tsx Explore.tsx PollPage.tsx Auth.tsx Static.tsx
+          mv_to src/pages/dashboard DashboardLayout.tsx Overview.tsx CreatePoll.tsx MyPolls.tsx PollManage.tsx Subscription.tsx Settings.tsx
+          mv_to public manifest.webmanifest sw.js robots.txt sitemap.xml
+          mv_to public/brand logo.png logo-full.png icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png favicon.png og-image.png
+          ls -R src public
       - uses: actions/setup-node@v4
         with:
           node-version: 20
