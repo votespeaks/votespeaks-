@@ -1,0 +1,26 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-mist text-ink font-sans antialiased; }
+  h1,h2,h3 { @apply font-display text-navy; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-royal focus-visible:ring-offset-2; }
+  .btn-primary { @apply btn bg-royal text-white hover:bg-royal-600; }
+  .btn-gold { @apply btn bg-gold text-navy hover:bg-gold-600 hover:text-white; }
+  .btn-outline { @apply btn border border-navy/20 bg-white text-navy hover:bg-navy/5; }
+  .btn-ghost { @apply btn text-navy hover:bg-navy/5; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .card { @apply rounded-2xl border border-navy/10 bg-white shadow-soft; }
+  .input { @apply w-full rounded-lg border border-navy/20 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-ink/40 focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/20; }
+  .label { @apply mb-1 block text-sm font-medium text-ink; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+}
+
+/* Print / "Save as PDF" for result pages */
+@media print {
+  header, aside, nav, footer, button, .btn, .btn-primary, .btn-gold, .btn-outline, .btn-ghost, .btn-danger, a[aria-label^="Chat"] { display: none !important; }
+  body { background: #fff !important; }
+  .card { box-shadow: none !important; break-inside: avoid; }
+  main { padding: 0 !important; }
+}
